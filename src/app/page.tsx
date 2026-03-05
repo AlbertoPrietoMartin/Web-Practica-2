@@ -1,66 +1,100 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import { CountrysT } from "./types";
+import { Country } from "./components/Country";
+import { getAllCountries, getCountryByName } from "./api/search";
+import { useRouter } from "next/navigation";
+
+const App=()=> {
+
+  const [countries, setCountries] = useState<CountrysT[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const router = useRouter();
+
+
+
+  // cargar todos los países al inicio
+  useEffect(() => {
+
+    const fetchCountries = async () => {
+
+      try {
+
+        const data = await getAllCountries();
+        setCountries(data);
+
+      } catch (err) {
+      console.error(err);
+      setError("Error al obtener los países");
+    }finally {
+
+        setLoading(false);
+
+      }
+    };
+
+    fetchCountries();
+
+  }, []);
+
+  // buscar país por nombre
+  const handleSearch = async () => {
+
+    setLoading(true);
+
+    try {
+
+      const country = await getCountryByName(search);
+      setCountries([country]);
+
+    } catch {
+
+      setError("País no encontrado");
+      setCountries([]);
+
+    } finally {
+
+      setLoading(false);
+
+    }
+  };
+
+  if (loading) return <p>Loading countries...</p>;
+  if (error) return <p>{error}</p>;
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="app">
+
+      <h1>Countries: </h1>
+
+      <input
+        type="text"
+        placeholder="Buscar país..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <button onClick={handleSearch}>
+        Buscar
+      </button>
+
+      <button onClick={() =>
+         router.push("../")
+        }>HOME</button>
+
+      <div className="countries">
+
+        {countries.map((c) => (
+          <Country key={c.name} country={c} />
+        ))}
+
+      </div>
+
     </div>
   );
 }
+
+export default App;
