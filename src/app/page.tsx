@@ -14,8 +14,6 @@ const App=()=> {
   const [search, setSearch] = useState("");
   const router = useRouter();
 
-
-
   // cargar todos los países al inicio
   useEffect(() => {
 
@@ -23,22 +21,24 @@ const App=()=> {
 
       try {
 
-        const data = await getAllCountries();
-        setCountries(data);
+        const res = await getAllCountries();
+        setCountries(res);
 
       } catch (err) {
-      console.error(err);
-      setError("Error al obtener los países");
-    }finally {
+
+        console.error(err);
+        setError("Error al obtener los países");
+
+      } finally {
 
         setLoading(false);
 
       }
-    };
+  };
 
-    fetchCountries();
+  fetchCountries();
 
-  }, []);
+}, []);
 
   // buscar país por nombre
   const handleSearch = async () => {
@@ -87,7 +87,7 @@ const App=()=> {
 
       <div className="countries">
 
-        {countries.map((c) => (
+        {countries?.map((c) => (
           <Country key={c.name} country={c} />
         ))}
 
