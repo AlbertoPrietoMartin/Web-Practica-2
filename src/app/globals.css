@@ -1,17 +1,17 @@
 body {
   margin: 0;
-  font-family: 'Treasure Map Deadhand', cursive; /* fuente estilo pirata */
-  background-color: #f5e6c4; /* pergamino antiguo */
-  color: #3e2f1c; /* marrón oscuro */
+  font-family: 'Treasure Map Deadhand', cursive; 
+  background-color: #f5e6c4;
+  color: #3e2f1c; 
 }
 
 .app {
   max-width: 900px;
   margin: 2rem auto;
   padding: 1rem 2rem;
-  background: url('/parchment-texture.jpg'); /* textura de pergamino */
+  background: url('/parchment-texture.jpg'); 
   background-size: cover;
-  border: 4px dashed #8b5e3c; /* borde rústico */
+  border: 4px dashed #8b5e3c;
   border-radius: 12px;
   box-shadow: 0 0 20px rgba(0,0,0,0.3);
 }
